@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { profile, coreTechnologies } from '../../data/profile.js'
+import ResumeSelector from '../ui/ResumeSelector.jsx'
 import profileImg from '../../assets/images/profile.jpg'
 import slide1 from '../../assets/images/slide1.jpg'
 import slide2 from '../../assets/images/slide2.jpg'
@@ -82,15 +83,7 @@ export default function Hero() {
                 arrow_downward
               </span>
             </a>
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all duration-200"
-            >
-              <span className="material-symbols-outlined text-base text-primary">description</span>
-              <span className="font-label-md text-label-md font-medium">Download Resume (PDF)</span>
-            </a>
+            <ResumeSelector />
           </div>
 
           {/* Metric Stat Strip */}

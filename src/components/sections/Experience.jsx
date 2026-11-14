@@ -1,6 +1,7 @@
 import { experience } from '../../data/experience.js'
 import { education, certifications, leadership } from '../../data/education.js'
 import { profile } from '../../data/profile.js'
+import ResumeSelector from '../ui/ResumeSelector.jsx'
 
 export default function Experience() {
   return (
@@ -29,15 +30,7 @@ export default function Experience() {
               {profile.availabilityDetails}
             </p>
             <div className="pt-2">
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-              >
-                <span>View Full Resume</span>
-                <span className="material-symbols-outlined text-sm">open_in_new</span>
-              </a>
+              <ResumeSelector compact />
             </div>
           </div>
         </div>

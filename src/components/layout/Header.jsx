@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { navLinks, profile } from '../../data/profile.js'
+import ResumeSelector from '../ui/ResumeSelector.jsx'
 import useScrollHeader from '../../hooks/useScrollHeader.js'
 import useActiveSection from '../../hooks/useActiveSection.js'
 
@@ -78,15 +79,9 @@ export default function Header() {
 
         {/* Header Action Buttons */}
         <div className="flex items-center gap-3">
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all shadow-xs"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
-            <span>Resume</span>
-          </a>
+          <div className="hidden sm:block">
+            <ResumeSelector />
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -115,15 +110,7 @@ export default function Header() {
             </a>
           ))}
           <div className="pt-3 border-t border-surface-variant flex flex-col gap-2">
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-xs"
-            >
-              <span className="material-symbols-outlined text-sm">description</span>
-              Download Resume
-            </a>
+            <ResumeSelector compact />
           </div>
         </div>
       )}
