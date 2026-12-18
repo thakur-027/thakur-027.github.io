@@ -29,7 +29,7 @@ portfolio/
 │   ├── assets/
 │   │   └── images/
 │   │       ├── profile.jpg
-│   │       ├── slide1.jpg ... slide5.jpg
+│   │       ├── slide1.jpg ... slide4.jpg
 │   │       └── projects/
 │   │           ├── interviewgen.png, interviewgen-1..4.png
 │   │           ├── bank-ledger.png, bank-ledger-1..5.png
