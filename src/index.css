@@ -3,13 +3,23 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --mc-grass: #78c63d;
+    --mc-dark-grass: #4c8b28;
+    --mc-dirt: #8b5a33;
+    --mc-stone: #7a7a70;
+    --mc-ink: #26331f;
+  }
+
   html,
   body {
     margin: 0;
     padding: 0;
-    background-color: #f9f9f6;
-    color: #1a1c1b;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f8f5df;
+    color: #26331f;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    image-rendering: pixelated;
   }
 
   /* Custom subtle scrollbar */
@@ -64,6 +74,253 @@
   50% {
     opacity: 0.6;
   }
+}
+
+/* Minecraft-inspired block world */
+.minecraft-app {
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, rgba(38, 51, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(38, 51, 31, 0.035) 1px, transparent 1px),
+    #f8f5df;
+  background-size: 32px 32px;
+}
+
+.minecraft-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(133, 198, 255, 0.32) 0%, rgba(245, 239, 202, 0.82) 72%, rgba(120, 198, 61, 0.12) 100%);
+}
+
+.minecraft-cloud {
+  position: absolute;
+  width: 96px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    24px -24px 0 rgba(255, 255, 255, 0.82),
+    48px 0 0 rgba(255, 255, 255, 0.82),
+    72px -12px 0 rgba(255, 255, 255, 0.82),
+    96px 0 0 rgba(255, 255, 255, 0.82);
+  image-rendering: pixelated;
+  animation: cloud-drift 42s linear infinite;
+}
+
+.minecraft-cloud-one { top: 18%; left: 8%; }
+.minecraft-cloud-two { top: 38%; left: 62%; animation-duration: 58s; }
+.minecraft-cloud-three { top: 68%; left: 28%; animation-duration: 72s; }
+
+.minecraft-hill {
+  position: fixed;
+  bottom: -24px;
+  width: 260px;
+  height: 180px;
+  background:
+    linear-gradient(135deg, transparent 50%, #78c63d 50%) 0 0 / 64px 64px,
+    linear-gradient(225deg, transparent 50%, #78c63d 50%) 0 0 / 64px 64px,
+    linear-gradient(135deg, #8b5a33 50%, #6e4729 50%) 0 64px / 64px 64px,
+    linear-gradient(225deg, #6e4729 50%, #8b5a33 50%) 0 64px / 64px 64px;
+  opacity: 0.12;
+  clip-path: polygon(0 100%, 0 64%, 16% 64%, 16% 48%, 32% 48%, 32% 32%, 48% 32%, 48% 16%, 64% 16%, 64% 32%, 80% 32%, 80% 48%, 100% 48%, 100% 100%);
+}
+
+.minecraft-hill-left { left: -40px; }
+.minecraft-hill-right { right: -40px; transform: scaleX(-1); }
+
+@keyframes cloud-drift {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(180px); }
+}
+
+.minecraft-app header {
+  border-bottom: 4px solid #26331f !important;
+  box-shadow: 0 5px 0 rgba(120, 198, 61, 0.65);
+}
+
+.minecraft-app header,
+.minecraft-app footer,
+.minecraft-app [class*="bg-surface-container"],
+.minecraft-app [class*="bg-inverse-surface"],
+.minecraft-app [class*="bg-primary-container"],
+.minecraft-app [class*="bg-tertiary-container"] {
+  backdrop-filter: none;
+}
+
+.minecraft-app h1,
+.minecraft-app h2,
+.minecraft-app h3,
+.minecraft-app h4 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+.minecraft-app h1,
+.minecraft-app h2,
+.minecraft-app [class*="font-display"] {
+  font-family: 'Press Start 2P', monospace;
+  text-shadow: 3px 3px 0 rgba(120, 198, 61, 0.24);
+}
+
+.minecraft-app [class*="font-headline"] {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.minecraft-app [class*="rounded-2xl"],
+.minecraft-app [class*="rounded-xl"] {
+  border-radius: 0 !important;
+  border: 3px solid #26331f !important;
+  box-shadow: 7px 7px 0 #26331f;
+}
+
+.minecraft-app [class*="rounded-full"] {
+  border-radius: 0 !important;
+  border: 2px solid #26331f;
+  box-shadow: 3px 3px 0 #26331f;
+}
+
+.minecraft-app [class*="rounded-full"][class*="w-"] {
+  box-shadow: none;
+  border: 0;
+}
+
+.minecraft-app a,
+.minecraft-app button,
+.minecraft-app select {
+  image-rendering: pixelated;
+}
+
+.minecraft-app .resume-selector {
+  position: relative;
+  z-index: 60;
+}
+
+.minecraft-app .resume-trigger,
+.minecraft-app .resume-options,
+.minecraft-app .resume-option {
+  border-radius: 0 !important;
+  font-family: 'VT323', monospace;
+  border: 3px solid #26331f;
+  box-shadow: 4px 4px 0 #26331f;
+}
+
+.minecraft-app .resume-trigger {
+  min-width: 116px;
+  background: #fffdf0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.minecraft-app .resume-options {
+  min-width: 150px;
+  overflow: hidden;
+  background: #fffdf0;
+  box-shadow: 5px 5px 0 #26331f;
+}
+
+.minecraft-app .resume-option {
+  border-width: 0 0 2px 0;
+  box-shadow: none;
+  background: #fffdf0;
+  color: #26331f;
+  cursor: pointer;
+  font-size: 16px;
+  min-height: 38px;
+}
+
+.minecraft-app .resume-option:last-child {
+  border-bottom: 0;
+}
+
+.minecraft-app .resume-option:hover,
+.minecraft-app .resume-option.is-selected {
+  background: #78c63d;
+  color: #26331f;
+}
+
+.minecraft-app a[class*="bg-inverse-surface"],
+.minecraft-app button[class*="bg-inverse-surface"],
+.minecraft-app [class*="bg-primary-container"],
+.minecraft-app [class*="bg-tertiary-container"] {
+  border: 3px solid #26331f;
+  box-shadow: 5px 5px 0 #26331f;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.minecraft-app a[class*="bg-inverse-surface"]:hover,
+.minecraft-app button[class*="bg-inverse-surface"]:hover,
+.minecraft-app [class*="bg-primary-container"]:hover,
+.minecraft-app [class*="bg-tertiary-container"]:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #26331f;
+}
+
+.minecraft-app [class*="bg-primary-container"] {
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,0.12) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+
+.minecraft-app section {
+  position: relative;
+}
+
+.minecraft-app section[id]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16px;
+  background:
+    repeating-linear-gradient(90deg, #78c63d 0 32px, #4c8b28 32px 64px);
+  border-top: 3px solid #26331f;
+  border-bottom: 3px solid #26331f;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.minecraft-app section:first-child[id]::before {
+  display: none;
+}
+
+.hero-stat-card {
+  box-sizing: border-box;
+}
+
+.hero-stat-value {
+  display: block;
+  min-height: 3.5em;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(13px, 1.25vw, 18px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-transform: none;
+}
+
+.hero-stat-label,
+.hero-stat-subtext {
+  line-height: 1.4;
+}
+
+@media (max-width: 639px) {
+  .hero-stat-card {
+    min-height: 132px;
+  }
+
+  .hero-stat-value {
+    min-height: 2.9em;
+    font-size: 16px;
+  }
+}
+
+.minecraft-app footer {
+  border-top: 4px solid #26331f !important;
+  background:
+    linear-gradient(90deg, rgba(38,51,31,0.06) 1px, transparent 1px),
+    #edf6df;
+  background-size: 16px 16px;
 }
 
 .animate-pulse-glow {

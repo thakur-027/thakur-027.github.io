@@ -68,10 +68,15 @@ export const certifications = [
 export const leadership = [
   {
     org: 'E-Cell SMVIT',
-    role: 'Corporate Relations Co-Head',
-    period: '2025 - Present',
+    role: 'Corporate Relations Advisor',
+    period: 'Nov 2026 - Present',
+    roles: [
+      { title: 'Events & Marketing Executive', period: 'Jun 2025 - Nov 2025' },
+      { title: 'Corporate Relations Co-Head', period: 'Nov 2025 - Nov 2026' },
+      { title: 'Corporate Relations Advisor', period: 'Nov 2026 - Present' },
+    ],
     description:
-      'Liaised with corporate partners to secure sponsorships and drive innovation initiatives across the entrepreneurship cell.',
+      'Contributed to event marketing and corporate outreach, then led partner engagement and stakeholder coordination for SMVIT’s entrepreneurship initiatives, including the two-day Startup Mela in April 2026.',
     icon: 'target',
   },
   {

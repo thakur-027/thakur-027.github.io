@@ -10,10 +10,10 @@ import Contact from './components/sections/Contact.jsx'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background font-body-md text-on-surface antialiased flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
+    <div className="minecraft-app min-h-screen bg-background font-body-md text-on-surface antialiased flex flex-col selection:bg-primary-container selection:text-on-primary-fixed">
       <AnimatedBackground />
       <Header />
-      <main className="w-full pt-20 bg-background">
+      <main className="w-full pt-20 relative">
         <Hero />
         <About />
         <Projects />

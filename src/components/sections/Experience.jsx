@@ -1,7 +1,71 @@
+import { useEffect, useState } from 'react'
 import { experience } from '../../data/experience.js'
 import { education, certifications, leadership } from '../../data/education.js'
 import { profile } from '../../data/profile.js'
 import ResumeSelector from '../ui/ResumeSelector.jsx'
+import startupMela1 from '../../assets/images/startup-mela-1.jpg'
+import startupMela2 from '../../assets/images/startup-mela-2.jpg'
+import startupMela3 from '../../assets/images/startup-mela-3.jpg'
+
+const startupMelaImages = [startupMela1, startupMela2, startupMela3]
+
+function StartupMelaGallery() {
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrent((index) => (index + 1) % startupMelaImages.length)
+    }, 4000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const goTo = (index) => {
+    setCurrent((index + startupMelaImages.length) % startupMelaImages.length)
+  }
+
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden bg-surface-container border border-surface-variant/40" aria-label="Startup Mela photo gallery">
+      {startupMelaImages.map((image, index) => (
+        <img
+          key={image}
+          src={image}
+          alt={`Startup Mela at E-Cell SMVIT - photo ${index + 1}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${index === current ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ))}
+
+      <button
+        type="button"
+        onClick={() => goTo(current - 1)}
+        aria-label="Previous Startup Mela photo"
+        className="absolute left-3 top-1/2 z-10 -translate-y-1/2 p-2 bg-inverse-surface text-inverse-on-surface"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        onClick={() => goTo(current + 1)}
+        aria-label="Next Startup Mela photo"
+        className="absolute right-3 top-1/2 z-10 -translate-y-1/2 p-2 bg-inverse-surface text-inverse-on-surface"
+      >
+        ›
+      </button>
+
+      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {startupMelaImages.map((_, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => goTo(index)}
+            aria-label={`Show Startup Mela photo ${index + 1}`}
+            className={`h-2 transition-all ${index === current ? 'w-6 bg-primary-container' : 'w-2 bg-inverse-on-surface/70'}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Experience() {
   return (
@@ -10,7 +74,7 @@ export default function Experience() {
         {/* Left Sticky Section Header */}
         <div className="lg:col-span-4 flex flex-col space-y-4">
           <span className="font-label-sm text-label-sm text-primary font-semibold">
-            /* Journey &amp; Milestones */
+            Experience
           </span>
           <h2 className="font-display-lg text-3xl sm:text-4xl lg:text-[48px] font-serif text-on-surface tracking-tight leading-tight">
             Experience &amp; Academic Path.
@@ -126,16 +190,43 @@ export default function Experience() {
             </div>
             <div className="grid sm:grid-cols-2 gap-4 pt-4">
               {leadership.map((lead) => (
-                <div key={lead.org} className="p-4 rounded-xl bg-surface-container-low/60 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-sm text-on-surface">{lead.org}</h4>
-                    <span className="font-label-sm text-[10px] text-on-surface-variant">{lead.period}</span>
+                lead.roles ? (
+                  <div key={lead.org} className="sm:col-span-2 p-4 rounded-xl bg-surface-container-low/60 space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h4 className="font-bold text-sm text-on-surface">{lead.org}</h4>
+                      <span className="font-label-sm text-[10px] text-on-surface-variant">Leadership</span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {lead.roles.map((role) => (
+                        <div key={role.title} className="flex items-start justify-between gap-3 border-l-2 border-primary-container pl-3">
+                          <p className="text-xs font-semibold text-on-surface">{role.title}</p>
+                          <p className="shrink-0 text-[10px] text-on-surface-variant">{role.period}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h5 className="font-semibold text-xs text-primary">Startup Mela • April 2026</h5>
+                      <p className="text-xs text-on-surface-variant leading-relaxed pt-1">
+                        As Corporate Relations Co-Head, supported the two-day event through outreach, partner coordination, and stakeholder engagement. Startup Mela connected student innovators and startups with industry professionals for pitching, networking, and idea sharing.
+                      </p>
+                    </div>
+
+                    <StartupMelaGallery />
                   </div>
-                  <p className="text-xs font-semibold text-primary">{lead.role}</p>
-                  <p className="text-xs text-on-surface-variant leading-relaxed pt-1">
-                    {lead.description}
-                  </p>
-                </div>
+                ) : (
+                  <div key={lead.org} className="p-4 rounded-xl bg-surface-container-low/60 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-bold text-sm text-on-surface">{lead.org}</h4>
+                      <span className="font-label-sm text-[10px] text-on-surface-variant">{lead.period}</span>
+                    </div>
+                    <p className="text-xs font-semibold text-primary">{lead.role}</p>
+                    <p className="text-xs text-on-surface-variant leading-relaxed pt-1">
+                      {lead.description}
+                    </p>
+                  </div>
+                )
               ))}
             </div>
           </div>

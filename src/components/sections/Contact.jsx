@@ -11,7 +11,7 @@ export default function Contact() {
           <div className="space-y-4 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-inverse-surface text-inverse-on-surface font-label-sm text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
-              <span>Initiate Transmission</span>
+              <span>Open to opportunities</span>
             </div>
             <h2 className="font-display-lg text-3xl sm:text-5xl lg:text-[56px] font-serif text-on-surface tracking-tight leading-tight">
               Let&apos;s build something <span className="italic font-normal">exceptional.</span>

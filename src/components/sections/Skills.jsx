@@ -8,7 +8,7 @@ export default function Skills() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-12">
           <div className="space-y-2">
             <span className="font-label-sm text-label-sm text-primary font-semibold">
-              /* Core Competencies */
+              Crafting table // Skills
             </span>
             <h2 className="font-display-lg text-4xl sm:text-5xl lg:text-[56px] font-serif text-on-surface tracking-tight leading-none">
               Technical Matrix

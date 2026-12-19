@@ -5,30 +5,26 @@ export default function About() {
     <section id="philosophy" className="w-full bg-surface-container-low py-space-2xl border-y border-surface-container-high/60">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center gap-3 mb-6">
-          <span className="font-label-sm text-label-sm text-primary font-semibold">
-            /* Engineering Philosophy */
-          </span>
-          <span className="w-1 h-1 rounded-full bg-outline-variant"></span>
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">
-            Architecture Manifesto
+          <span className="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-widest">
+            A bit about me
           </span>
         </div>
 
         <div className="max-w-5xl">
           <p className="font-display-lg text-2xl sm:text-4xl lg:text-[48px] text-on-surface leading-tight tracking-tight font-serif">
-            My approach combines{' '}
+            I work across{' '}
             <span className="inline-flex items-center px-3.5 py-0.5 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-xs sm:text-sm align-middle mx-1 shadow-xs">
               Hardware Empathy
             </span>
-            ,{' '}
+            {' '}and{' '}
             <span className="inline-flex items-center px-3.5 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-xs sm:text-sm align-middle mx-1 shadow-xs border border-surface-variant/40">
               Clean Architecture
             </span>
-            , and{' '}
+            {' '}to create{' '}
             <span className="inline-flex items-center px-3.5 py-0.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-xs sm:text-sm align-middle mx-1 shadow-xs">
               Modern Web &amp; Mobile
             </span>{' '}
-            to build software that is fast, resilient, and human-centric.
+            software that is fast, useful, and made with care.
           </p>
 
           <p className="mt-6 text-on-surface-variant text-base sm:text-lg max-w-3xl leading-relaxed">

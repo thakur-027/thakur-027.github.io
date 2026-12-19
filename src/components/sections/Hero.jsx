@@ -37,18 +37,11 @@ export default function Hero() {
 
   return (
     <section id="overview" className="max-w-7xl mx-auto px-6 lg:px-12 pt-10 pb-space-2xl w-full">
-      {/* Top Micro Tag */}
+      {/* Intro */}
       <div className="flex items-center gap-3 mb-6 flex-wrap">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface">
-          <span className="font-label-sm text-label-sm text-primary">/* 01 • Portico */</span>
-          <span className="w-1 h-1 rounded-full bg-outline-variant"></span>
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
-            {profile.titleSnippet}
-          </span>
-        </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-xs border border-surface-variant/40">
           <span className="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#ccff00]"></span>
-          <span className="font-label-sm text-label-sm text-on-surface">
+          <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
             {profile.status}
           </span>
         </div>
@@ -58,10 +51,12 @@ export default function Hero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Narrative Column */}
         <div className="lg:col-span-7 flex flex-col space-y-6">
-          <h1 className="font-display-lg text-4xl sm:text-5xl lg:text-[56px] text-on-surface tracking-tight leading-[1.08] font-serif">
-            Crafting{' '}
-            <span className="italic font-normal text-primary">purpose-built</span>{' '}
-            android &amp; and full-stack web apps.
+          <p className="font-label-sm text-xs uppercase tracking-[0.18em] text-primary font-semibold">
+            World: Ayush's Portfolio
+          </p>
+          <h1 className="font-display-lg text-4xl sm:text-5xl lg:text-[68px] text-on-surface tracking-tight leading-[1.03] font-serif">
+            Building the next{' '}
+            <span className="italic font-normal text-primary">level.</span>
           </h1>
           <p className="font-body-lg text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
             {profile.tagline}
@@ -85,19 +80,19 @@ export default function Hero() {
           </div>
 
           {/* Metric Stat Strip */}
-          <div className="grid grid-cols-3 gap-4 pt-6 max-w-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 max-w-2xl w-full">
             {profile.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col p-4 rounded-xl bg-surface-container-lowest shadow-xs border border-surface-variant/30"
+                className="hero-stat-card min-h-[150px] flex flex-col p-4 rounded-xl bg-surface-container-lowest shadow-xs border border-surface-variant/30"
               >
-                <span className="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider">
+                <span className="hero-stat-label font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">
                   {stat.label}
                 </span>
-                <span className="font-headline-md text-xl sm:text-2xl font-bold text-on-surface mt-1">
+                <span className="hero-stat-value font-headline-md text-on-surface mt-3">
                   {stat.value}
                 </span>
-                <span className="font-body-sm text-xs text-on-surface-variant mt-0.5">
+                <span className="hero-stat-subtext font-body-sm text-xs text-on-surface-variant mt-auto pt-3">
                   {stat.subtext}
                 </span>
               </div>
