@@ -32,7 +32,7 @@ export default function Header({ theme, onToggleTheme }) {
           : 'bg-surface/80 backdrop-blur-sm py-5'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-x-4">
         {/* Brand */}
         <div className="flex items-center gap-4">
           <a
@@ -58,7 +58,7 @@ export default function Header({ theme, onToggleTheme }) {
         </div>
 
         {/* Desktop Navigation Pill */}
-        <nav className="hidden xl:flex items-center gap-1 lg:gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-surface-container-high/60">
+        <nav className="hidden xl:flex items-center justify-self-center gap-3 px-3 py-1.5 rounded-full bg-surface-container-low border border-surface-container-high/60">
           {navLinks.map((link) => {
             const isActive = active === link.id || (link.id === 'overview' && (!active || active === 'home'))
             return (
@@ -66,7 +66,7 @@ export default function Header({ theme, onToggleTheme }) {
                 key={link.id}
                 href={link.path}
                 onClick={(e) => handleNavClick(e, link.id)}
-                className={`px-3.5 py-1.5 transition-all text-xs font-medium rounded-full ${isActive
+                className={`px-2.5 py-1.5 text-center transition-all text-xs font-medium rounded-full ${isActive
                     ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                   }`}
@@ -78,7 +78,7 @@ export default function Header({ theme, onToggleTheme }) {
         </nav>
 
         {/* Header Action Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-self-end gap-3">
           <div className="hidden sm:block">
             <ResumeSelector />
           </div>
