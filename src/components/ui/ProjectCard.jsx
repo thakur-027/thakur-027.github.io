@@ -91,7 +91,7 @@ export default function ProjectCard({ project }) {
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`rounded-full transition-all duration-300 cursor-pointer ${
                     idx === current
-                      ? 'w-5 h-1.5 bg-primary-container shadow-[0_0_6px_#ccff00]'
+                      ? 'w-5 h-1.5 bg-primary-container shadow-[0_0_6px_var(--mc-accent)]'
                       : 'w-1.5 h-1.5 bg-inverse-on-surface/50 hover:bg-inverse-on-surface/90'
                   }`}
                 />

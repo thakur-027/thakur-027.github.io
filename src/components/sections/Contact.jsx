@@ -3,7 +3,7 @@ import { profile } from '../../data/profile.js'
 export default function Contact() {
   return (
     <section className="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl w-full" id="contact">
-      <div className="relative rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden bg-gradient-to-br from-primary-container via-tertiary-container to-surface-container-low shadow-xl border border-primary/20">
+      <div className="contact-panel relative rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden bg-gradient-to-br from-primary-container via-tertiary-container to-surface-container-low shadow-xl border border-primary/20">
         {/* Decorative Micro Background Elements */}
         <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
 

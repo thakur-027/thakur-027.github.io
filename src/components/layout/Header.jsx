@@ -14,7 +14,7 @@ function scrollToSection(id) {
   window.scrollTo({ top, behavior: 'smooth' })
 }
 
-export default function Header() {
+export default function Header({ theme, onToggleTheme }) {
   const scrolled = useScrollHeader()
   const active = useActiveSection(sectionIds)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -48,7 +48,7 @@ export default function Header() {
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-surface-variant">
+          <div className="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-surface-variant">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -58,7 +58,7 @@ export default function Header() {
         </div>
 
         {/* Desktop Navigation Pill */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-surface-container-high/60">
+        <nav className="hidden xl:flex items-center gap-1 lg:gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-surface-container-high/60">
           {navLinks.map((link) => {
             const isActive = active === link.id || (link.id === 'overview' && (!active || active === 'home'))
             return (
@@ -83,10 +83,23 @@ export default function Header() {
             <ResumeSelector />
           </div>
 
+          <button
+            type="button"
+            className="theme-toggle inline-flex items-center justify-center"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={theme === 'dark'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            <span className="material-symbols-outlined text-xl" aria-hidden="true">
+              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
+
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container"
+            className="xl:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container"
             aria-label="Toggle navigation menu"
           >
             <span className="material-symbols-outlined text-2xl">
@@ -98,7 +111,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-surface-container-lowest border-b border-surface-variant px-6 py-4 mt-2 space-y-2 shadow-lg">
+        <div className="xl:hidden bg-surface-container-lowest border-b border-surface-variant px-6 py-4 mt-2 space-y-2 shadow-lg">
           {navLinks.map((link) => (
             <a
               key={link.id}

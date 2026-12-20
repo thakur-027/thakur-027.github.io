@@ -40,7 +40,7 @@ export default function Hero() {
       {/* Intro */}
       <div className="flex items-center gap-3 mb-6 flex-wrap">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-xs border border-surface-variant/40">
-          <span className="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#ccff00]"></span>
+          <span className="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_var(--mc-accent)]"></span>
           <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
             {profile.status}
           </span>
@@ -137,7 +137,7 @@ export default function Hero() {
               ))}
 
               {/* Atmospheric Gradient Scrim */}
-              <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/20 to-transparent pointer-events-none z-[1]"></div>
+              <div className="hero-portrait-scrim absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/20 to-transparent pointer-events-none z-[1]"></div>
 
               {/* Prev / Next Arrows — visible on hover */}
               <button
@@ -156,23 +156,23 @@ export default function Hero() {
               </button>
 
               {/* Inset Badge on Image */}
-              <div className="relative z-[2] p-5 flex flex-col text-inverse-on-surface">
+              <div className="hero-portrait-caption relative z-[2] p-5 flex flex-col text-inverse-on-surface">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#ccff00]"></span>
+                  <span className="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_var(--mc-accent)]"></span>
                   <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold">
                     {profile.name}
                   </span>
                 </div>
-                <p className="font-headline-sm text-lg sm:text-xl font-semibold text-inverse-on-surface">
+                <p className="portrait-caption-title font-headline-sm text-lg sm:text-xl font-semibold text-inverse-on-surface">
                   Full Stack &amp; Android Developer
                 </p>
-                <p className="font-body-sm text-xs sm:text-sm text-inverse-on-surface/80 mt-1">
+                <p className="portrait-caption-meta font-body-sm text-xs sm:text-sm text-inverse-on-surface/80 mt-1">
                   {profile.location} • Remote
                 </p>
               </div>
 
               {/* Dot Indicators */}
-              <div className="absolute bottom-[110px] left-1/2 -translate-x-1/2 z-[3] flex items-center gap-2">
+              <div className="absolute bottom-[130px] left-1/2 -translate-x-1/2 z-[3] flex items-center gap-2">
                 {heroSlides.map((_, i) => (
                   <button
                     key={i}
@@ -180,7 +180,7 @@ export default function Hero() {
                     aria-label={`Go to photo ${i + 1}`}
                     className={`rounded-full transition-all duration-300 cursor-pointer ${
                       i === current
-                        ? 'w-6 h-2 bg-primary-container shadow-[0_0_8px_#ccff00]'
+                        ? 'w-6 h-2 bg-primary-container shadow-[0_0_8px_var(--mc-accent)]'
                         : 'w-2 h-2 bg-inverse-on-surface/50 hover:bg-inverse-on-surface/80'
                     }`}
                   />
