@@ -79,6 +79,7 @@
 /* Minecraft-inspired block world */
 .minecraft-app {
   isolation: isolate;
+  cursor: url('/cursors/minecraft-arrow.svg') 4 2, auto;
   background:
     linear-gradient(90deg, rgba(38, 51, 31, 0.035) 1px, transparent 1px),
     linear-gradient(rgba(38, 51, 31, 0.035) 1px, transparent 1px),
@@ -188,6 +189,20 @@
 .minecraft-app button,
 .minecraft-app select {
   image-rendering: pixelated;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .minecraft-app a,
+  .minecraft-app button,
+  .minecraft-app select,
+  .minecraft-app [role="button"],
+  .minecraft-app input[type="button"],
+  .minecraft-app input[type="submit"],
+  .minecraft-app summary,
+  .minecraft-app .resume-trigger,
+  .minecraft-app .resume-option {
+    cursor: url('/cursors/minecraft-hand.svg') 6 3, pointer;
+  }
 }
 
 .minecraft-app .resume-selector {
